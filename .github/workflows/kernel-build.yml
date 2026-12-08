@@ -1,6 +1,8 @@
 name: build bkk
 
 on:
+  pull_request:
+    branches: [android13-5.15-Cat]
   workflow_dispatch:
     inputs:
       version_name:
@@ -276,6 +278,7 @@ jobs:
           retention-days: 14
 
   release:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
